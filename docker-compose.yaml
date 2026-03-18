@@ -48,16 +48,29 @@ services:
       - BOT_jsonfile=www/botlog.json
       - BOT_jsonlogsize=200
       - BOT_startWebServer=true
-      - BOT_mindailyrate=
-      - BOT_maxdailyrate=
-      - BOT_spreadlend=
+      # --- Rate settings (suitable for $1000 USD testing) ---
+      - BOT_mindailyrate=0.005       # 0.005% per day floor (~1.8% APY) — low enough to keep funds active
+      - BOT_maxdailyrate=2           # 2% per day cap — safe ceiling
+      - BOT_spreadlend=3             # Split balance across 3 offers
       - BOT_gapMode=Relative
-      - BOT_gapbottom=
-      - BOT_gaptop=
-      - BOT_xdaythreshold=
-      - BOT_xdays=
-      - BOT_xdayspread=
-      - BOT_frrasmin=true
+      - BOT_gapbottom=10             # Skip top 10% of lend book depth (avoid dust)
+      - BOT_gaptop=80                # Spread offers up to 80% depth
+      - BOT_xdaythreshold=0.2        # Extend loan duration when rate >= 0.2%/day
+      - BOT_xdays=2                  # Min 2-day loans — fastest turnover for testing
+      - BOT_xdayspread=2             # Gradually ramp loan length up to xdays
+      - BOT_frrasmin=true            # Use Bitfinex Flash Return Rate as floor
+      - BOT_minloansize=50           # Minimum $50 per offer (3 offers = ~$333 each from $1000)
+      # --- Email notifications ---
+      - NOTIFICATIONS_email=True
+      - NOTIFICATIONS_email_login_address=davidhuang19941029@gmail.com
+      - NOTIFICATIONS_email_login_password=
+      - NOTIFICATIONS_email_smtp_server=smtp.gmail.com
+      - NOTIFICATIONS_email_smtp_port=465
+      - NOTIFICATIONS_email_smtp_starttls=False
+      - NOTIFICATIONS_email_to_addresses=taweihuangdavid@gmail.com
+      - NOTIFICATIONS_notify_new_loans=False        # Set True to get an alert on every new loan
+      - NOTIFICATIONS_notify_caught_exception=True  # Alert on errors
+      - NOTIFICATIONS_notify_summary_minutes=60   # Hourly summary email (60 min = 1h)
     expose:
     - "8000"
     volumes:
