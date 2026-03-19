@@ -59,16 +59,16 @@ services:
       - BOT_xdayspread=
       - BOT_frrasmin=false
       - BOT_minloansize=
-      - NOTIFICATIONS_email=True
-      - NOTIFICATIONS_email_login_address=
-      - NOTIFICATIONS_email_login_password=
-      - NOTIFICATIONS_email_smtp_server=smtp.gmail.com
-      - NOTIFICATIONS_email_smtp_port=587
-      - NOTIFICATIONS_email_smtp_starttls=True
-      - NOTIFICATIONS_email_to_addresses=
-      - NOTIFICATIONS_notify_new_loans=False
-      - NOTIFICATIONS_notify_caught_exception=True
-      - NOTIFICATIONS_notify_summary_minutes=60
+      - notifications_email=True
+      - notifications_email_login_address=
+      - notifications_email_login_password=
+      - notifications_email_smtp_server=smtp.gmail.com
+      - notifications_email_smtp_port=587
+      - notifications_email_smtp_starttls=True
+      - notifications_email_to_addresses=
+      - notifications_notify_new_loans=False
+      - notifications_notify_caught_exception=True
+      - notifications_notify_summary_minutes=60
     expose:
     - "8000"
     volumes:
