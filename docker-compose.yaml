@@ -32,27 +32,6 @@ services:
     ports:
       - "80:80"
 
-  poloniex:
-    depends_on:
-      - nginx
-    image: amancevice/pandas:0.23.4-python2
-    restart: always
-    working_dir: /usr/src/app/
-    environment:
-      - API_exchange=poloniex
-      - API_apikey=
-      - API_secret=
-      - VIRTUAL_HOST=poloniex.localhost
-      - VIRTUAL_PROTO=http
-      - BOT_jsonfile=www/botlog.json
-      - BOT_jsonlogsize=200
-      - BOT_startWebServer=true
-    expose:
-    - "8000"
-    volumes:
-    - "./:/usr/git-src/"
-    command: bash -c "/usr/git-src/setup-container.sh && pip install -r requirements.txt && python lendingbot.py -cfg default.cfg"
-
   bitfinex:
     depends_on:
       - nginx
@@ -63,11 +42,33 @@ services:
       - API_exchange=bitfinex
       - API_apikey=
       - API_secret=
+      - BITFINEX_all_currencies=
       - VIRTUAL_HOST=bitfinex.localhost
       - VIRTUAL_PROTO=http
       - BOT_jsonfile=www/botlog.json
       - BOT_jsonlogsize=200
       - BOT_startWebServer=true
+      - BOT_mindailyrate=
+      - BOT_maxdailyrate=
+      - BOT_spreadlend=
+      - BOT_gapMode=Relative
+      - BOT_gapbottom=
+      - BOT_gaptop=
+      - BOT_xdaythreshold=
+      - BOT_xdays=
+      - BOT_xdayspread=
+      - BOT_frrasmin=false
+      - BOT_minloansize=
+      - NOTIFICATIONS_email=True
+      - NOTIFICATIONS_email_login_address=
+      - NOTIFICATIONS_email_login_password=
+      - NOTIFICATIONS_email_smtp_server=smtp.gmail.com
+      - NOTIFICATIONS_email_smtp_port=587
+      - NOTIFICATIONS_email_smtp_starttls=True
+      - NOTIFICATIONS_email_to_addresses=
+      - NOTIFICATIONS_notify_new_loans=False
+      - NOTIFICATIONS_notify_caught_exception=True
+      - NOTIFICATIONS_notify_summary_minutes=60
     expose:
     - "8000"
     volumes:
