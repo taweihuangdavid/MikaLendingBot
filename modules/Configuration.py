@@ -44,7 +44,7 @@ def has_option(category, option):
 def getboolean(category, option, default_value=False):
     if has_option(category, option):
         try:
-            return bool(os.environ["{0}_{1}".format(category, option)])
+            return os.environ["{0}_{1}".format(category, option)].lower() not in ('false', '0', 'no', '')
         except KeyError:
             return config.getboolean(category, option)
     else:
@@ -185,7 +185,7 @@ def get_all_currencies():
 
 
 def get_notification_config():
-    notify_conf = {'enable_notifications': config.has_section('notifications')}
+    notify_conf = {'enable_notifications': config.has_section('notifications') or has_option('notifications', 'email')}
 
     # For boolean parameters
     for conf in ['notify_tx_coins', 'notify_xday_threshold', 'notify_new_loans', 'notify_caught_exception', 'email', 'slack', 'telegram',
