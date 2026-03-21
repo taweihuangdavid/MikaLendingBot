@@ -121,7 +121,13 @@ def set_sleep_time(usable):
 
 def notify_summary(sleep_time):
     try:
-        log.notify(Data.stringify_total_lent(*Data.get_total_lent()), notify_conf)
+        msg = Data.stringify_total_lent(*Data.get_total_lent())
+        if hasattr(log.output, 'jsonOutputLog'):
+            recent_logs = log.output.jsonOutputLog.get()[-10:]
+            if recent_logs:
+                msg += '\nRecent Activity (last 10):\n'
+                msg += '\n'.join(recent_logs)
+        log.notify(msg, notify_conf)
     except Exception as ex:
         ex.message = ex.message if ex.message else str(ex)
         print("Error during summary notification: {0}".format(ex.message))

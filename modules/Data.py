@@ -70,10 +70,30 @@ def timestamp():
 
 
 def stringify_total_lent(total_lent, rate_lent):
-    result = 'Lent: '
+    result = 'Lending Bot Summary\n'
+    result += '=' * 40 + '\n'
     for key in sorted(total_lent):
+        lent_amount = Decimal(total_lent[key])
         average_lending_rate = Decimal(rate_lent[key] * 100 / total_lent[key])
-        result += '[%.4f %s @ %.4f%%] ' % (Decimal(total_lent[key]), key, average_lending_rate)
+        annual_simple = average_lending_rate * 365
+        compound_annual = (pow(1 + float(average_lending_rate) / 100, 365) - 1) * 100
+
+        daily_earn = lent_amount * average_lending_rate / 100
+        weekly_earn = lent_amount * Decimal(pow(1 + float(average_lending_rate) / 100, 7) - 1)
+        monthly_earn = lent_amount * Decimal(pow(1 + float(average_lending_rate) / 100, 30) - 1)
+        yearly_earn = lent_amount * Decimal(pow(1 + float(average_lending_rate) / 100, 365) - 1)
+
+        result += '\n[{key}]\n'.format(key=key)
+        result += '  Lent:      {:.4f} {key}\n'.format(lent_amount, key=key)
+        result += '  Rate:      {:.4f}% / day\n'.format(average_lending_rate)
+        result += '             {:.2f}% / year (simple)\n'.format(annual_simple)
+        result += '             {:.2f}% / year (compound)\n'.format(compound_annual)
+        result += '  Est. Earnings:\n'
+        result += '    Daily:   {:.6f} {key}\n'.format(daily_earn, key=key)
+        result += '    Weekly:  {:.6f} {key}\n'.format(weekly_earn, key=key)
+        result += '    Monthly: {:.6f} {key}\n'.format(monthly_earn, key=key)
+        result += '    Yearly:  {:.4f} {key}\n'.format(yearly_earn, key=key)
+
         log.updateStatusValue(key, "lentSum", total_lent[key])
         log.updateStatusValue(key, "averageLendingRate", average_lending_rate)
     return result
