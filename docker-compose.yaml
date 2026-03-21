@@ -23,18 +23,7 @@
 
 version: '2'
 services:
-  nginx:
-    image: jwilder/nginx-proxy
-    environment:
-      - VIRTUAL_PORT=8000
-    volumes:
-      - /var/run/docker.sock:/tmp/docker.sock:ro
-    ports:
-      - "80:80"
-
   bitfinex:
-    depends_on:
-      - nginx
     image: amancevice/pandas:0.23.4-python2
     restart: always
     working_dir: /usr/src/app/
